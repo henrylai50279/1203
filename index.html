@@ -872,6 +872,13 @@
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
+                    <span class="timeline-time">07:30 - 08:30</span>
+                    <div class="timeline-title">由家裡出發前往台中清泉崗機場 🚗</div>
+                    <div class="timeline-desc">準備搭乘星宇航空班機，提早抵達完成全員 9 位報到與托運行李。</div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
                     <span class="timeline-time">09:00 - 12:30</span>
                     <div class="timeline-title">台中清泉崗起飛 ✈️ 神戶機場</div>
                     <div class="timeline-desc">搭乘星宇航空，12:30 順利抵達神戶機場（UKB）。</div>
@@ -932,10 +939,10 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <span class="timeline-time">18:30 - 20:30</span>
-                    <div class="timeline-title">精緻晚餐：神戶牛饗宴 🥩</div>
-                    <div class="timeline-desc">於 <strong>KOBE BEEF RED ONE</strong> 享用主廚正統但馬/神戶牛鐵板料理（建議提前預約）。</div>
+                    <div class="timeline-title">精緻晚餐：神戶牛饗宴（八坐和） 🥩</div>
+                    <div class="timeline-desc">於 <strong>神戶牛燒肉 八坐和</strong> 享用主廚正統但馬/神戶牛精緻料理（建議提前預約）。</div>
                     <div class="card-actions">
-                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=KOBE+BEEF+RED+ONE+神戶" target="_blank" rel="noopener">📍 餐廳地圖導航</a>
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=神戸牛焼肉+八坐和" target="_blank" rel="noopener">📍 八坐和 地圖導航</a>
                     </div>
                 </div>
 
@@ -1234,8 +1241,11 @@
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
                     <span class="timeline-time">18:30 - 20:30</span>
-                    <div class="timeline-title">家族歡聚慶祝晚餐 🥂</div>
-                    <div class="timeline-desc">神戶之旅最後一晚，全家人歡聚享用豐盛慶祝晚餐，回飯店整理退稅戰利品。</div>
+                    <div class="timeline-title">慶祝晚餐：KOBE BEEF RED ONE 🥩</div>
+                    <div class="timeline-desc">神戶之旅最後一晚，於 <strong>KOBE BEEF RED ONE</strong> 享用主廚正統但馬/神戶牛鐵板料理，作為家族歡聚慶祝晚餐。</div>
+                    <div class="card-actions">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=KOBE+BEEF+RED+ONE+神戶" target="_blank" rel="noopener">📍 KOBE BEEF RED ONE 導航</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1373,10 +1383,28 @@
         <section id="tab-shopping" class="tab-panel">
             
             <div class="info-card">
-                <h2 class="info-card-title">🛍️ 神戶必買伴手禮清單（點一下可打勾）</h2>
+                <h2 class="info-card-title">🛍️ 神戶必買伴手禮清單（可自行維護與打勾）</h2>
                 <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-                    💡 勾選狀態會自動保存在你的手機裡，離線關掉重開也不會消失喔！
+                    💡 點選品項可打勾標記已買；您也可以在下方新增自訂品項，記錄會自動儲存在手機裡。
                 </p>
+
+                <!-- 自行新增自訂伴手禮功能 -->
+                <div style="background: #fafaf9; border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.75rem; margin-bottom: 0.85rem;">
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.4rem;">
+                        ➕ 新增自訂採買品項（隨手記）
+                    </div>
+                    <div style="display: flex; gap: 0.4rem;">
+                        <input type="text" id="customItemInput" placeholder="輸入品項名稱或店家（如：抹茶蛋糕）..." style="flex: 1; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 0.5rem; font-size: 0.9rem; outline: none;" onkeydown="if(event.key==='Enter')addCustomItem()">
+                        <button onclick="addCustomItem()" style="background: var(--primary); color: white; border: none; padding: 0.5rem 0.9rem; border-radius: 0.5rem; font-weight: 700; font-size: 0.85rem; cursor: pointer; flex-shrink: 0;">新增</button>
+                    </div>
+                </div>
+
+                <!-- 自訂品項容器 -->
+                <div id="custom-checklist" style="margin-bottom: 0.5rem;"></div>
+
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--secondary); margin: 0.75rem 0 0.4rem 0; padding-bottom: 0.3rem; border-bottom: 1px solid #f5f5f4;">
+                    🌟 官方精選推薦必買：
+                </div>
 
                 <div id="shopping-checklist">
                     <label class="checklist-item">
@@ -1449,6 +1477,96 @@
                             <span class="checklist-sub">三宮中心街、舊居留地周邊門市齊全好逛</span>
                         </span>
                     </label>
+                </div>
+            </div>
+
+            <!-- 新增：精選採買名店與打烊時間（來自最新行程表） -->
+            <div class="info-card">
+                <h2 class="info-card-title">🏢 推薦採買名店與打烊時間</h2>
+                
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0 0.35rem 0;">🍓 生鮮與日本當季水果（草莓、蜜柑）</div>
+                
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">Pantry 神戶阪急店</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 20:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：8 Chome-1-8 Onoedori, Chuo Ward, Kobe, Hyogo 651-0087 日本</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=Pantry+神戶阪急店" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">ikari 神戶三宮店</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 21:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：〒651-0088 Hyogo, Kobe, Chuo Ward, Onoedori, 7 Chome−1−18 三宮ビル北館 B1F</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=ikari+神戸三宮店" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
+                </div>
+
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary); margin: 0.9rem 0 0.35rem 0;">💊 藥妝與雜貨採買</div>
+                
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">唐吉訶德（三宮店）</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 21:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：1 Chome-5-26 Sannomiyacho, Chuo Ward, Kobe, Hyogo 650-0021 日本</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=驚安の殿堂+ドン・キホーテ+三宮店" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
+                </div>
+
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary); margin: 0.9rem 0 0.35rem 0;">👕 服飾與休閒</div>
+                
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">UNIQLO（神戶三宮店 1~5F）</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 21:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：〒650-0021 Hyogo, Kobe, Chuo Ward, Sannomiyacho, 1 Chome−7−5 1階～5階</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=UNIQLO+神戸三宮店" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">GU（三宮 OPA 2F）</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 21:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：〒650-0021 Hyogo, Kobe, Chuo Ward, Sannomiyacho, 1 Chome−5−26 三宮オーパ 2階</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=GU+三宮オーパ店" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
+                </div>
+
+                <div style="font-size: 0.85rem; font-weight: 800; color: var(--primary); margin: 0.9rem 0 0.35rem 0;">👟 運動鞋與休閒鞋專賣</div>
+                
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">On 跑鞋專賣（6F）</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 20:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：〒651-0096 Hyogo, Kobe, Chuo Ward, Kumoidori, 7 Chome−1−1 6F</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=On+神戸+Kumoidori" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                        <span class="info-value" style="font-weight: 800;">Onitsuka Tiger 鬼塚虎</span>
+                        <span style="font-size: 0.8rem; font-weight: 700; background: #fee2e2; color: #991b1b; padding: 0.15rem 0.45rem; border-radius: 0.35rem;">🕒 打烊 20:00</span>
+                    </div>
+                    <span class="info-label" style="margin-top: 0.2rem;">地址：〒650-0021 Hyogo, Kobe, Chuo Ward, Sannomiyacho, 2 Chome−10−21 毛利ビル</span>
+                    <div class="card-actions" style="margin-top: 0.35rem; padding-top: 0.35rem;">
+                        <a class="action-link btn-map" href="https://www.google.com/maps/search/?api=1&query=Onitsuka+Tiger+神戸+三宮町" target="_blank" rel="noopener">📍 Google Maps 導航</a>
+                    </div>
                 </div>
             </div>
 
@@ -1673,6 +1791,81 @@
             }, 2200);
         }
 
+        // 自訂伴手禮清單管理 (新增、刪除、打勾與儲存)
+        function addCustomItem() {
+            const input = document.getElementById('customItemInput');
+            const name = input.value.trim();
+            if (!name) {
+                showToast('請先輸入品項名稱');
+                return;
+            }
+            const items = getCustomItems();
+            const id = 'custom-' + Date.now();
+            items.push({ id, name, checked: false });
+            saveCustomItems(items);
+            renderCustomItems();
+            input.value = '';
+            showToast('✅ 已新增：' + name);
+        }
+
+        function deleteCustomItem(id) {
+            let items = getCustomItems();
+            items = items.filter(it => it.id !== id);
+            saveCustomItems(items);
+            renderCustomItems();
+            showToast('已刪除自訂品項');
+        }
+
+        function toggleCustomItem(id) {
+            const items = getCustomItems();
+            const item = items.find(it => it.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                saveCustomItems(items);
+                renderCustomItems();
+            }
+        }
+
+        function getCustomItems() {
+            try {
+                const data = localStorage.getItem('kobe_trip_custom_checklist');
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomItems(items) {
+            try {
+                localStorage.setItem('kobe_trip_custom_checklist', JSON.stringify(items));
+            } catch (e) {}
+        }
+
+        function renderCustomItems() {
+            const container = document.getElementById('custom-checklist');
+            if (!container) return;
+            const items = getCustomItems();
+            container.innerHTML = '';
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'checklist-item' + (item.checked ? ' checked' : '');
+                div.style.display = 'flex';
+                div.style.alignItems = 'center';
+                div.style.justifyContent = 'space-between';
+                div.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; cursor: pointer;" onclick="toggleCustomItem('${item.id}')">
+                        <input type="checkbox" ${item.checked ? 'checked' : ''} onclick="event.stopPropagation(); toggleCustomItem('${item.id}')">
+                        <span class="checklist-text">
+                            ${item.name}
+                            <span class="checklist-sub">自訂採買品項</span>
+                        </span>
+                    </div>
+                    <button onclick="deleteCustomItem('${item.id}')" style="background: none; border: none; color: #a8a29e; font-size: 1.1rem; cursor: pointer; padding: 0.2rem 0.5rem;" title="刪除">✕</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
         // 儲存與讀取必買清單勾選狀態 (LocalStorage 離線保存)
         function saveChecklist() {
             const checkboxes = document.querySelectorAll('#shopping-checklist input[type="checkbox"]');
@@ -1700,6 +1893,9 @@
                     document.documentElement.classList.add('large-font');
                     document.getElementById('fontBtnText').textContent = '標準字體';
                 }
+
+                // 載入自訂採買清單
+                renderCustomItems();
 
                 // 載入購物清單狀態
                 const savedChecklist = localStorage.getItem('kobe_trip_2026_checklist');
